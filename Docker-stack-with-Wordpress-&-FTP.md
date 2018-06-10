@@ -19,8 +19,8 @@ services:
     volumes:
       - ./data/wordpress:/var/www/html
  ftp:
-    # replace username/repo:tag with your name and image details
-    image: gerkin/ftp:latest
+    # optionally replace username/repo:tag with your name and image details
+    image: stilliard/pure-ftpd:latest
     deploy:
       replicas: 1
       restart_policy:
