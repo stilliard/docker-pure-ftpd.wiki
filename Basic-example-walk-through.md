@@ -1,4 +1,4 @@
-*Taken from our test*
+*Taken from our test which is run during all changes to the container.*
 
 ## Pull down the latest version
 ```
