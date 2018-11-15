@@ -21,7 +21,6 @@ When this line shows it should be all up and running and ready to use
 ```
 docker logs -f ftpd_server
 ```
-```
 
 ## You may want to retrieve the certificate to allow in your ftp client
 You can echo our the certificate path like so:
@@ -36,9 +35,10 @@ You can connect with any FTPS client, such as [Filezilla](https://filezilla-proj
 Or connect locally with the `lftp` command:
 
 ```
-lftp -u bob,test -e "set ssl:ca-file '$cert'" localhost 21
+certPath="$$(sudo docker volume inspect --format '{{ .Mountpoint }}' ftp_tls)/pure-ftpd.pem"
+lftp -u bob,test -e "set ssl:ca-file '$certPath'" localhost 21
 # now you're in!
-# you can run commands list ls, get, put and delete to manage files this way and exit any time
+# you can run commands list ls, get, put and rm to manage files this way and exit any time
 ```
 
 If you have any issues, please check our [Issues tab](https://github.com/stilliard/docker-pure-ftpd/issues) for help, check out our [detailed README file](https://github.com/stilliard/docker-pure-ftpd/blob/master/README.md) or if this doesn't help please submit a new issue. 
