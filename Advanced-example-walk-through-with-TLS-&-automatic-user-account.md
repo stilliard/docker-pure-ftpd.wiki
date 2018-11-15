@@ -23,7 +23,7 @@ docker logs -f ftpd_server
 ```
 
 ## You may want to retrieve the certificate to allow in your ftp client
-You can echo our the certificate path like so:
+You can echo out the certificate path like so:
 ```
 echo "$$(sudo docker volume inspect --format '{{ .Mountpoint }}' ftp_tls)/pure-ftpd.pem"
 ```
