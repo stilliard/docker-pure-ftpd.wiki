@@ -18,7 +18,7 @@ services:
     # other configs for wordpress
     volumes:
       - ./data/wordpress:/var/www/html
- ftp:
+  ftp:
     # optionally replace username/repo:tag with your name and image details
     image: stilliard/pure-ftpd:latest
     deploy:
